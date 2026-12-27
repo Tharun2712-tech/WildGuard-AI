@@ -1,0 +1,40 @@
+====================================================================
+                  WILDGUARD AI - QUICK START FOR FRIENDS
+====================================================================
+
+HOW TO RUN:
+-----------
+1. Windows:
+   Just DOUBLE CLICK on:
+      run_wildguard.bat
+
+   It will automatically install any missing dependencies and start
+   both the Backend (FastAPI) and Frontend (React Dashboard), then
+   open your browser at http://localhost:5173/
+
+2. Mac / Linux:
+   - Backend:
+       cd backend
+       python3 -m venv venv
+       source venv/bin/activate
+       pip install -r requirements.txt
+       uvicorn app.main:app --port 8000 --reload
+   - Frontend:
+       cd frontend
+       npm install
+       npm run dev
+
+KEY FEATURES TO DEMO:
+---------------------
+- Live Detection: Upload any sample image from datasets/sample_test_images/
+- Alerts Drawer: View immediate HIGH/MEDIUM/LOW threats and acknowledge them
+- Analytics Page: Real-time Recharts trends and species distributions
+- Model Info: Trained weights (models/wildguard_best.pt) active
+
+ACADEMIC SUBMISSIONS:
+---------------------
+- Full Project Report: documentation/PROJECT_REPORT.md
+- IEEE Conference Paper: research_paper/IEEE_Conference_WildGuard_AI.md
+- Step-by-Step Guide: HOW_TO_RUN.md
+====================================================================
+

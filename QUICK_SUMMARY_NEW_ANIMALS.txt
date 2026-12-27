@@ -1,0 +1,62 @@
+╔════════════════════════════════════════════════════════════╗
+║  ✅ 10 NEW ANIMALS ADDED TO WILDGUARD AI                 ║
+╚════════════════════════════════════════════════════════════╝
+
+🦁 NEW ANIMALS (Total: 16 species now)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HIGH RISK (sends notifications):
+  1. Tiger
+  2. Lion  
+  3. Wolf
+  4. Hyena
+  5. Crocodile
+
+MEDIUM RISK (sends notifications):
+  6. Buffalo
+  7. Jackal
+
+LOW RISK (no notifications):
+  8. Fox
+  9. Rabbit
+  10. Peacock
+
+📊 TOTAL SPECIES: 16
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  • HIGH risk:   8 species
+  • MEDIUM risk: 3 species  
+  • LOW risk:    5 species
+
+✅ WHAT WAS DONE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✓ Updated backend/app/main.py
+  ✓ Added 10 species with scientific names
+  ✓ Added 10 alert configurations
+  ✓ Extended frontend color palette (16 colors)
+  ✓ Reset database with new species
+  ✓ Created documentation
+
+⚡ NEXT STEP - RESTART BACKEND:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Stop backend (Ctrl+C), then:
+
+cd d:\WildGuard-AI\backend
+.\venv\Scripts\activate
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+Frontend doesn't need restart.
+
+⚠️ IMPORTANT NOTE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Default YOLOv8 model may NOT detect all new animals.
+For best results, use a wildlife-specific YOLO model.
+
+Default YOLO detects: elephant, bear, some common animals
+Does NOT detect: tiger, wolf, crocodile, most new ones
+
+Consider training/using custom wildlife model for full support.
+
+📁 READ FULL DETAILS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NEW_ANIMALS_ADDED.md - Complete documentation
+
+⏱️ Time taken: ~15 minutes (as estimated!)

@@ -1,0 +1,91 @@
+================================================================
+           WILDGUARD AI - SERVERS ARE RUNNING!
+================================================================
+
+✅ Backend API is running on:
+   http://127.0.0.1:8000
+
+✅ Frontend Dashboard is running on:
+   http://localhost:5173
+
+✅ API Documentation available at:
+   http://127.0.0.1:8000/docs
+
+================================================================
+                    QUICK ACCESS LINKS
+================================================================
+
+Main Dashboard:
+http://localhost:5173/
+
+Live Detection (Upload Images):
+http://localhost:5173/detect
+
+View Alerts:
+http://localhost:5173/alerts
+
+Analytics & Charts:
+http://localhost:5173/analytics
+
+Settings (Phone Notifications):
+http://localhost:5173/settings
+
+Event History:
+http://localhost:5173/events
+
+================================================================
+                  WHAT YOU CAN DO NOW
+================================================================
+
+1. OPEN YOUR BROWSER:
+   Go to: http://localhost:5173
+
+2. UPLOAD A WILDLIFE IMAGE:
+   Click "Live Detection" → Upload image → See results
+
+3. VIEW ALERTS:
+   Check the Alerts page for any HIGH/MEDIUM detections
+
+4. CHECK ANALYTICS:
+   See charts and statistics in Analytics page
+
+5. CONFIGURE NOTIFICATIONS:
+   Go to Settings → Phone Notifications → Click Test
+
+================================================================
+                 PHONE NOTIFICATIONS SETUP
+================================================================
+
+Want alerts on your phone?
+
+1. Install "ntfy" app (Android/iOS)
+2. Subscribe to: wildguard-ai-alerts
+3. Test: python test_notification.py
+4. Done! You'll get instant alerts
+
+Guide: QUICK_START_NOTIFICATIONS.md
+
+================================================================
+                   SERVERS STATUS
+================================================================
+
+Backend Server:  RUNNING ✅
+Frontend Server: RUNNING ✅
+Model Loaded:    wildguard_best.pt ✅
+Database:        Ready ✅
+Notifications:   Enabled ✅
+
+================================================================
+                  KEEP SERVERS RUNNING
+================================================================
+
+The servers are running in the background through Kiro IDE.
+Keep the IDE open to keep servers running.
+
+To stop servers: Just ask me and I'll stop them.
+
+================================================================
+
+Ready to detect wildlife! 🐘🦁🐗
+
+Open: http://localhost:5173

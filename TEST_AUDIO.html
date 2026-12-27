@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test WildGuard Audio Alerts</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a1a; color: #fff; }
+        h1 { color: #4CAF50; }
+        button { 
+            padding: 15px 30px; 
+            margin: 10px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            background: #4CAF50; 
+            color: white; 
+            border: none; 
+            border-radius: 5px;
+        }
+        button:hover { background: #45a049; }
+        .animal-section { margin: 20px 0; padding: 15px; background: #2a2a2a; border-radius: 10px; }
+        .high { border-left: 5px solid #ff0000; }
+        .medium { border-left: 5px solid #ff9800; }
+        .low { border-left: 5px solid #4CAF50; }
+        audio { width: 100%; margin-top: 10px; }
+        code { background: #000; padding: 5px; display: block; margin: 10px 0; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🔊 WildGuard Audio Alert Test</h1>
+    <p>Click the buttons to test audio announcements for each animal detection:</p>
+    
+    <div class="animal-section high">
+        <h2>🚨 HIGH DANGER Animals</h2>
+        
+        <h3>🐘 Elephant</h3>
+        <button onclick="playAudio('elephant')">Play Elephant Alert</button>
+        <audio id="elephant-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=CRITICAL%20DANGER!%20Elephant%20has%20entered%20your%20farmland.%20Evacuate%20the%20area%20now!" type="audio/mpeg">
+        </audio>
+        
+        <h3>🐅 Tiger</h3>
+        <button onclick="playAudio('tiger')">Play Tiger Alert</button>
+        <audio id="tiger-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=CRITICAL%20DANGER!%20Tiger%20has%20entered%20your%20farmland.%20Evacuate%20immediately!" type="audio/mpeg">
+        </audio>
+        
+        <h3>🐻 Bear</h3>
+        <button onclick="playAudio('bear')">Play Bear Alert</button>
+        <audio id="bear-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=DANGER!%20Bear%20has%20entered%20your%20farmland.%20Evacuate%20immediately!" type="audio/mpeg">
+        </audio>
+        
+        <h3>🐆 Jaguar</h3>
+        <button onclick="playAudio('jaguar')">Play Jaguar Alert</button>
+        <audio id="jaguar-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=DANGER!%20Jaguar%20detected%20near%20your%20farmland.%20Take%20immediate%20action!" type="audio/mpeg">
+        </audio>
+        
+        <h3>🐊 Crocodile</h3>
+        <button onclick="playAudio('crocodile')">Play Crocodile Alert</button>
+        <audio id="crocodile-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=DANGER!%20Crocodile%20detected%20near%20your%20farmland.%20Stay%20away%20from%20water!" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <div class="animal-section medium">
+        <h2>⚠️ MEDIUM ALERT Animals</h2>
+        
+        <h3>🐗 Wild Boar</h3>
+        <button onclick="playAudio('wildboar')">Play Wild Boar Alert</button>
+        <audio id="wildboar-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=Warning!%20Wild%20Boar%20has%20entered%20your%20farmland.%20Use%20caution!" type="audio/mpeg">
+        </audio>
+        
+        <h3>🐒 Monkey</h3>
+        <button onclick="playAudio('monkey')">Play Monkey Alert</button>
+        <audio id="monkey-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=Alert!%20Monkey%20has%20entered%20your%20farmland" type="audio/mpeg">
+        </audio>
+        
+        <h3>🦌 Deer</h3>
+        <button onclick="playAudio('deer')">Play Deer Alert</button>
+        <audio id="deer-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=Alert!%20Deer%20has%20entered%20your%20farmland" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <div class="animal-section low">
+        <h2>ℹ️ LOW ALERT Animals</h2>
+        
+        <h3>🐇 Rabbit</h3>
+        <button onclick="playAudio('rabbit')">Play Rabbit Alert</button>
+        <audio id="rabbit-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=Alert!%20Rabbit%20detected%20in%20your%20farmland" type="audio/mpeg">
+        </audio>
+        
+        <h3>🦜 Birds</h3>
+        <button onclick="playAudio('birds')">Play Birds Alert</button>
+        <audio id="birds-audio" controls>
+            <source src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=Alert!%20Birds%20detected%20in%20your%20farmland" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #2a2a2a; border-radius: 10px;">
+        <h2>📱 ntfy App Testing</h2>
+        <p>To test with your phone's ntfy app:</p>
+        <ol>
+            <li>Make sure ntfy app is installed and subscribed to <strong>wildguard-ai-alerts</strong></li>
+            <li>Run this command in PowerShell:</li>
+        </ol>
+        <code>curl -X POST http://127.0.0.1:8000/api/notifications/test</code>
+        <p>Or upload an image in the web app at <a href="http://localhost:5173" style="color: #4CAF50;">http://localhost:5173</a></p>
+    </div>
+    
+    <script>
+        function playAudio(animal) {
+            const audio = document.getElementById(animal + '-audio');
+            audio.play();
+        }
+    </script>
+</body>
+</html>

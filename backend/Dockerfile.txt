@@ -1,0 +1,44 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 \
+    libgl1 \
+    libgomp1 \
+    libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install CPU-only PyTorch
+RUN pip install --no-cache-dir \
+    torch==2.15.0 \
+    torchvision==0.29.2 \
+    --index-url https://download.pytorch.org/whl/cpu
+
+# Install application dependencies
+COPY backend/requirements.txt ./requirements.txt
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copy application
+COPY backend/app ./backend/app
+COPY backend/static ./backend/static
+
+# Copy active ML models
+COPY backend/yolov8s.pt ./backend/yolov8s.pt
+COPY models/wildguard_classifier_best.pth ./models/wildguard_classifier_best.pth
+
+# Create runtime directories
+RUN mkdir -p backend/static/uploads backend/static/annotated
+
+ENV PYTHONPATH=/app/backend
+ENV PYTHONUNBUFFERED=1
+ENV PORT=8000
+
+WORKDIR /app/backend
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

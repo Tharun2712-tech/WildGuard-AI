@@ -1,0 +1,237 @@
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   WildGuard AI â€” Motion Primitives Stylesheet
+   Phase 3: Land Â· Count Â· Odometer Â· Stagger Â· Reveal Â· ProgressBar Â· Toast
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+   All selectors prefixed .wg-* to avoid collisions.
+   Uses --wg-* design tokens where available, with direct CSS fallbacks.
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   ODOMETER
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.wg-odometer {
+  display:              inline-flex;
+  align-items:          baseline;
+  height:               1.3em;
+  overflow:             hidden;
+  line-height:          1.3;
+  font-variant-numeric: tabular-nums;
+  /* Clip to the display window */
+  vertical-align:       middle;
+}
+
+/* Separator characters: commas, dots, spaces */
+.wg-odometer__sep {
+  display:    inline-block;
+  line-height: 1.3em;
+  /* Slight optical tightening for numeric separators */
+  letter-spacing: -0.02em;
+}
+
+/* One digit's visible window */
+.wg-odometer__digit {
+  display:   inline-block;
+  width:     0.62em;
+  height:    1.3em;
+  overflow:  hidden;
+  text-align: center;
+  position:  relative;
+}
+
+/* The full 0â€“9 strip behind the digit window.
+   motion animates translateY on this element. */
+.wg-odometer__strip {
+  display:        flex;
+  flex-direction: column;
+  /* Start at top (0) â€” motion sets y: -digit * 10% */
+  will-change:    transform;
+}
+
+/* Each digit cell in the strip */
+.wg-odometer__number {
+  display:         flex;
+  height:          1.3em;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   PROGRESS BAR
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.wg-progress {
+  display:     flex;
+  align-items: center;
+  gap:         0.4rem;
+  width:       100%;
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   TOAST REGION
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.wg-toast-region {
+  position:      fixed;
+  z-index:       1200;        /* above dock (500), shell (600), modal (1000) */
+  display:       flex;
+  flex-direction: column;
+  gap:           10px;
+  width:         min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.wg-toast-region--bottom-right {
+  right:  16px;
+  bottom: 24px;
+}
+
+.wg-toast-region--bottom-left {
+  left:   16px;
+  bottom: 24px;
+}
+
+.wg-toast-region--top-right {
+  right: 16px;
+  top:   68px;   /* below the fixed topbar (52px) + gap */
+}
+
+.wg-toast-region--top-left {
+  left: 16px;
+  top:  68px;
+}
+
+/* On mobile push above the bottom nav (64px) */
+@media (max-width: 1023px) {
+  .wg-toast-region--bottom-right,
+  .wg-toast-region--bottom-left {
+    bottom: 80px;
+  }
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   TOAST CARD
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.wg-toast {
+  display:     grid;
+  /* stripe | icon | message | close */
+  grid-template-columns: 3px auto 1fr auto;
+  align-items: center;
+  gap:         0 10px;
+  min-height:  52px;
+  padding:     10px 10px 10px 0;
+  border:      1px solid var(--wg-line, rgba(255,255,255,.085));
+  border-radius: 11px;
+  background:  var(--wg-glass-3, #252522);
+  color:       var(--wg-text, #f0f0ee);
+  box-shadow:  var(--wg-shadow-pop, 0 24px 60px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08));
+  pointer-events: auto;
+  overflow:    hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  /* Prevent layout thrash from AnimatePresence popLayout */
+  will-change: transform, opacity;
+}
+
+/* Left type-colour stripe */
+.wg-toast__stripe {
+  display:       block;
+  align-self:    stretch;
+  width:         3px;
+  border-radius: 11px 0 0 11px;
+  flex-shrink:   0;
+  background:    var(--wg-info, #6b6b65);   /* info default */
+}
+
+/* Per-type stripe colours */
+.wg-toast--success .wg-toast__stripe { background: var(--wg-safe,   #2d7a4f); }
+.wg-toast--error   .wg-toast__stripe { background: var(--wg-danger, #c0392b); }
+.wg-toast--warning .wg-toast__stripe { background: var(--wg-warn,   #8a6200); }
+.wg-toast--info    .wg-toast__stripe { background: var(--wg-info,   #6b6b65); }
+
+/* Icon */
+.wg-toast__icon {
+  flex-shrink: 0;
+  color:       var(--wg-info, #6b6b65);
+}
+
+.wg-toast--success .wg-toast__icon { color: var(--wg-safe,   #2d7a4f); }
+.wg-toast--error   .wg-toast__icon { color: var(--wg-danger, #c0392b); }
+.wg-toast--warning .wg-toast__icon { color: var(--wg-warn,   #8a6200); }
+
+/* Message */
+.wg-toast__message {
+  min-width:   0;
+  font-size:   0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color:       var(--wg-text, #f0f0ee);
+}
+
+/* Close button */
+.wg-toast__close {
+  display:       grid;
+  place-items:   center;
+  width:         30px;
+  height:        30px;
+  flex-shrink:   0;
+  border:        0;
+  border-radius: 7px;
+  background:    transparent;
+  color:         var(--wg-muted, #9a9a94);
+  cursor:        pointer;
+  transition:    background 0.12s, color 0.12s;
+}
+
+.wg-toast__close:hover {
+  background: var(--wg-well, rgba(255,255,255,.065));
+  color:      var(--wg-text, #f0f0ee);
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   LIGHT THEME OVERRIDES
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+[data-theme="light"] .wg-toast {
+  background:  rgba(255,255,255,.97);
+  border-color: rgba(0,0,0,.09);
+  color:       #1a1a18;
+  box-shadow:  0 8px 32px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.06);
+}
+
+[data-theme="light"] .wg-toast__message { color: #1a1a18; }
+[data-theme="light"] .wg-toast__close { color: #4c5a65; }
+[data-theme="light"] .wg-toast__close:hover { background: rgba(0,0,0,.05); color: #1a1a18; }
+
+[data-theme="light"] .wg-toast--success .wg-toast__stripe { background: #3a9e68; }
+[data-theme="light"] .wg-toast--error   .wg-toast__stripe { background: #e05c4a; }
+[data-theme="light"] .wg-toast--warning .wg-toast__stripe { background: #c89830; }
+[data-theme="light"] .wg-toast--info    .wg-toast__stripe { background: #6b6b65; }
+
+[data-theme="light"] .wg-toast--success .wg-toast__icon { color: #3a9e68; }
+[data-theme="light"] .wg-toast--error   .wg-toast__icon { color: #e05c4a; }
+[data-theme="light"] .wg-toast--warning .wg-toast__icon { color: #c89830; }
+[data-theme="light"] .wg-toast--info    .wg-toast__icon { color: #6b6b65; }
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   REDUCED MOTION OVERRIDES
+   All motion components already handle this in JS via useReducedMotion,
+   but this CSS provides a belt-and-suspenders fallback for environments
+   where JS detection is unavailable.
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-odometer__strip {
+    transition: none !important;
+  }
+  .wg-toast {
+    animation:  none !important;
+    transition: none !important;
+  }
+  .wg-progress [style] {
+    transition: none !important;
+  }
+}
